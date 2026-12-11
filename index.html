@@ -1,519 +1,291 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>林宋鳴 | oloo營運管理師</title>
-    <!-- 載入 Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 載入 Google Fonts (Inter 與 Noto Sans TC 繁體中文) -->
+    <title>王小明 | 個人介紹</title>
+    <!-- 載入簡潔的 Noto Sans TC 繁體中文字體 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- 載入 Font Awesome 圖示庫 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     
-    <!-- Tailwind 自訂設定：啟用 class 模式的深色主題與字體設定 -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
-                    }
-                }
+    <style>
+        /* ==================== 基礎設定與配色變數 ==================== */
+        :root {
+            --bg-page: #f8fafc;       /* 柔和的淺灰背景 */
+            --bg-card: #ffffff;       /* 純白卡片背景 */
+            --text-main: #0f172a;     /* 深色主文字 */
+            --text-muted: #475569;    /* 次要說明文字 */
+            --accent: #2563eb;        /* 簡約藍色重點色 */
+            --border: #e2e8f0;        /* 細緻邊框線條 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 40px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* ==================== 主卡片容器 ==================== */
+        .card {
+            background-color: var(--bg-card);
+            width: 100%;
+            max-width: 640px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+            padding: 40px 32px;
+        }
+
+        /* ==================== 1. 個人頭像與簡介 ==================== */
+        .profile {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        /* 圓形姓名縮寫頭像 */
+        .avatar {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border: 2px solid #bfdbfe;
+            color: var(--accent);
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .name {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .tagline {
+            font-size: 15px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .bio {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* 分隔線 */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 28px 0;
+        }
+
+        /* 區塊標題 */
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            margin-bottom: 14px;
+        }
+
+        /* ==================== 2. 技能與興趣標籤 ==================== */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-size: 14px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 500;
+        }
+
+        /* ==================== 3. 經歷與作品清單 ==================== */
+        .project-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .project-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .project-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .project-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .project-link {
+            font-size: 14px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ==================== 4. 聯絡方式按鈕列 ==================== */
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            background-color: #ffffff;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+
+        /* ==================== 頁尾 ==================== */
+        footer {
+            margin-top: 24px;
+            font-size: 13px;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        /* 手機版微調 */
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 20px;
+            }
+            .project-item {
+                flex-direction: column;
+                gap: 4px;
             }
         }
-    </script>
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-indigo-500 selection:text-white">
+<body>
 
-    <!-- ==================== 頂部導覽列 ==================== -->
-    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- 個人品牌 Logo -->
-            <a href="#hero" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 group">
-                <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-sm font-bold shadow-sm group-hover:bg-indigo-500 transition-colors">林</span>
-                <span>Zixuan<span class="text-indigo-600 dark:text-indigo-400">.dev</span></span>
-            </a>
+    <main class="card">
+        <!-- 1. 個人基本資料 -->
+        <header class="profile">
+            <div class="avatar" aria-hidden="true">王</div>
+            <h1 class="name">王小明 · Alex Wang</h1>
+            <p class="tagline">前端工程師 · 網頁設計愛好者</p>
+            <p class="bio">
+                嗨！我是來自台中的網頁開發者，喜歡用簡潔的程式碼打造直覺、好用的網站。閒暇之餘熱愛底片攝影、閱讀與手沖咖啡。
+            </p>
+        </header>
 
-            <!-- 桌面版導覽連結與深淺色切換 -->
-            <div class="flex items-center gap-2 sm:gap-6">
-                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-                    <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-2">關於我</a>
-                    <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-2">專業技能</a>
-                    <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-2">精選作品</a>
-                    <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-2">聯絡方式</a>
-                </nav>
+        <hr>
 
-                <!-- 深淺色模式切換按鈕 -->
-                <button id="theme-toggle" type="button" aria-label="切換深淺色模式" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <i id="theme-icon" class="fa-solid fa-moon text-base w-4 h-4 flex items-center justify-center"></i>
-                </button>
-
-                <!-- 手機版漢堡選單按鈕 -->
-                <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-base w-4 h-4 flex items-center justify-center"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- 手機版下拉選單 -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-4 space-y-1 shadow-lg">
-            <a href="#about" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">關於我</a>
-            <a href="#skills" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">專業技能</a>
-            <a href="#projects" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">精選作品</a>
-            <a href="#contact" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">聯絡方式</a>
-        </div>
-    </header>
-
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 py-12 sm:py-20">
-
-        <!-- ==================== 主視覺區塊 (Hero Section) ==================== -->
-        <section id="hero" class="flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-12 pt-4">
-            <!-- 左側文字介紹 -->
-            <div class="flex-1 text-center md:text-left space-y-6">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 text-xs sm:text-sm font-medium">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    目前開放自由接案與合作機會
-                </div>
-
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-                    嗨，我是<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-sky-500 dark:from-indigo-400 dark:to-sky-400">林子軒</span>
-                </h1>
-
-                <p class="text-lg sm:text-xl font-medium text-slate-600 dark:text-slate-300">
-                    前端工程師 & UI/UX 介面設計師
-                </p>
-
-                <p class="text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto md:mx-0 leading-relaxed">
-                    熱愛將複雜的問題轉化為直覺、流暢且具備視覺美感的數位體驗。專注於現代化網頁技術、設計系統建構與效能最佳化，致力於打造令人印象深刻的產品。
-                </p>
-
-                <!-- 行動呼籲按鈕群 -->
-                <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
-                    <a href="#projects" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium shadow-md shadow-indigo-500/20 transition-all hover:-translate-y-0.5">
-                        瀏覽精選作品
-                    </a>
-                    <a href="#contact" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-medium transition-all hover:-translate-y-0.5">
-                        與我聯繫
-                    </a>
-                </div>
-            </div>
-
-            <!-- 右側個人頭像 -->
-            <div class="relative shrink-0">
-                <div class="w-48 h-48 sm:w-64 sm:h-64 rounded-3xl overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl bg-slate-200 dark:bg-slate-800 rotate-2 hover:rotate-0 transition-transform duration-300">
-                    <img 
-                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" 
-                        alt="林子軒個人頭像" 
-                        onerror="this.onerror=null; this.src='https://placehold.co/400x400/4f46e5/ffffff?text=Zixuan';"
-                        class="w-full h-full object-cover"
-                    >
-                </div>
-                <!-- 裝飾性背景光暈 -->
-                <div class="absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-tr from-indigo-500/20 to-sky-400/20 blur-xl"></div>
+        <!-- 2. 技能與興趣 -->
+        <section>
+            <h2 class="section-title">技能與興趣</h2>
+            <div class="tags">
+                <span class="tag">HTML / CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">UI/UX 設計</span>
+                <span class="tag">響應式網頁</span>
+                <span class="tag">攝影與閱讀</span>
             </div>
         </section>
 
-        <!-- ==================== 關於我 & 專業技能 ==================== -->
-        <section id="about" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- 關於我卡片 -->
-            <div class="lg:col-span-7 bg-white dark:bg-slate-900/70 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-                <div class="flex items-center gap-3 text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">
-                    <i class="fa-regular fa-user"></i>
-                    <span>關於我 About Me</span>
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                    兼顧設計思維與工程實作的開發者
-                </h2>
-                <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
-                    <p>
-                        擁有超過 4 年的網頁開發與介面設計經驗，目前居住於台灣台中。我喜歡在設計與程式碼之間尋找平衡點，確保每一個像素都精準呈現，同時維持良好的網頁載入效能與無障礙體驗。
-                    </p>
-                    <p>
-                        在工作之餘，我熱衷於研究開源專案、撰寫技術筆記，也喜歡帶著相機探索城市角落與品嚐手沖咖啡。
-                    </p>
-                </div>
+        <hr>
 
-                <!-- 簡歷數據亮點 -->
-                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">4+</div>
-                        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">年開發經驗</div>
+        <!-- 3. 近期作品與經歷 -->
+        <section>
+            <h2 class="section-title">近期作品</h2>
+            <ul class="project-list">
+                <li class="project-item">
+                    <div class="project-info">
+                        <h3>極簡待辦清單網頁</h3>
+                        <p>使用純 HTML 與 JavaScript 製作的輕量級日常任務管理工具。</p>
                     </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">25+</div>
-                        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">完成專案數</div>
+                    <a href="#" class="project-link">查看 &rarr;</a>
+                </li>
+                <li class="project-item">
+                    <div class="project-info">
+                        <h3>個人攝影作品集</h3>
+                        <p>收錄日常街拍與風景照片的線上相簿展示網站。</p>
                     </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">100%</div>
-                        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">響應式設計</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 專業技能標籤卡片 -->
-            <div id="skills" class="scroll-mt-24 lg:col-span-5 bg-white dark:bg-slate-900/70 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
-                <div class="flex items-center gap-3 text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">
-                    <i class="fa-solid fa-code"></i>
-                    <span>專業技能 Skills</span>
-                </div>
-                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                    常用技術與工具棧
-                </h3>
-
-                <!-- 技能分類 1 -->
-                <div class="space-y-2.5">
-                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">前端開發</h4>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3.5 py-1.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 hover:border-indigo-400 transition-colors">HTML5 / CSS3</span>
-                        <span class="px-3.5 py-1.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 hover:border-indigo-400 transition-colors">JavaScript (ES6+)</span>
-                        <span class="px-3.5 py-1.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 hover:border-indigo-400 transition-colors">TypeScript</span>
-                        <span class="px-3.5 py-1.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 hover:border-indigo-400 transition-colors">React / Next.js</span>
-                        <span class="px-3.5 py-1.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 hover:border-indigo-400 transition-colors">Tailwind CSS</span>
-                    </div>
-                </div>
-
-                <!-- 技能分類 2 -->
-                <div class="space-y-2.5">
-                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">UI/UX 設計與協作</h4>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3.5 py-1.5 rounded-xl text-sm font-medium bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">Figma</span>
-                        <span class="px-3.5 py-1.5 rounded-xl text-sm font-medium bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">Design System</span>
-                        <span class="px-3.5 py-1.5 rounded-xl text-sm font-medium bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">Git / GitHub</span>
-                        <span class="px-3.5 py-1.5 rounded-xl text-sm font-medium bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">RWD 響應式網頁</span>
-                    </div>
-                </div>
-            </div>
+                    <a href="#" class="project-link">查看 &rarr;</a>
+                </li>
+            </ul>
         </section>
 
-        <!-- ==================== 精選作品集卡片 ==================== -->
-        <section id="projects" class="scroll-mt-24 space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div class="space-y-2">
-                    <div class="flex items-center gap-3 text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wider">
-                        <i class="fa-solid fa-layer-group"></i>
-                        <span>精選作品 Projects</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                        近期專案與設計實踐
-                    </h2>
-                </div>
-                <p class="text-sm text-slate-500 dark:text-slate-400">
-                    點擊卡片預覽專案詳細亮點
-                </p>
-            </div>
+        <hr>
 
-            <!-- 作品網格 -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <!-- 作品卡片 1 -->
-                <article class="group bg-white dark:bg-slate-900/70 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                    <div class="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
-                        <img 
-                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" 
-                            alt="雲端數據分析儀表板介面" 
-                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/f8fafc?text=Analytics+Dashboard';"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        >
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-2">
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">React</span>
-                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">Tailwind</span>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                Pulse 雲端數據分析儀表板
-                            </h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                為 SaaS 團隊打造的即時指標監控平台，支援自訂圖表佈局、深色模式與 CSV 報表一鍵匯出。
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                            <button type="button" onclick="openProjectModal('Pulse 雲端數據分析儀表板', '整合多維度即時數據視覺化圖表，透過虛擬滾動技術提升十萬筆資料渲染效能，並提供完整的深淺色無障礙對比設計。')" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5 py-1">
-                                <span>查看專案細節</span>
-                                <i class="fa-solid fa-arrow-right text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 作品卡片 2 -->
-                <article class="group bg-white dark:bg-slate-900/70 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                    <div class="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
-                        <img 
-                            src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" 
-                            alt="極簡番茄鐘與任務管理應用" 
-                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/312e81/f8fafc?text=FocusFlow+App';"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        >
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-2">
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">TypeScript</span>
-                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">PWA</span>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                FocusFlow 極簡專注計時器
-                            </h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                結合番茄鐘工作法與看板任務管理，支援離線使用、鍵盤快捷鍵操作與每日專注時數統計。
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                            <button type="button" onclick="openProjectModal('FocusFlow 極簡專注計時器', '採用 LocalStorage 與 Service Worker 實現離線優先架構，介面零干擾，幫助遠距工作者有效規劃每日深度工作時段。')" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5 py-1">
-                                <span>查看專案細節</span>
-                                <i class="fa-solid fa-arrow-right text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 作品卡片 3 -->
-                <article class="group bg-white dark:bg-slate-900/70 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                    <div class="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
-                        <img 
-                            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" 
-                            alt="精品咖啡烘焙電商網站" 
-                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/431407/f8fafc?text=RoastLab+Shop';"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        >
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-2">
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400">UI/UX 設計</span>
-                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400">Next.js</span>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                晨光烘焙所 品牌電商網站
-                            </h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                為在地精品咖啡品牌重新設計購物流程與風味篩選器，使行動端結帳轉換率提升 32%。
-                            </p>
-                        </div>
-                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                            <button type="button" onclick="openProjectModal('晨光烘焙所 品牌電商網站', '從使用者訪談出發，設計直覺的「烘焙度與風味輪」互動篩選器，大幅降低消費者挑選單品咖啡豆的門檻。')" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5 py-1">
-                                <span>查看專案細節</span>
-                                <i class="fa-solid fa-arrow-right text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
+        <!-- 4. 聯絡方式 -->
+        <section>
+            <h2 class="section-title">聯絡方式</h2>
+            <div class="links">
+                <a href="mailto:alex@example.com" class="btn btn-primary">寄信給我</a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn">Instagram</a>
             </div>
         </section>
-
-        <!-- ==================== 聯絡方式與社群連結 ==================== -->
-        <section id="contact" class="scroll-mt-24">
-            <div class="bg-gradient-to-br from-indigo-600 to-sky-600 dark:from-indigo-900 dark:to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
-                <!-- 裝飾圓圈 -->
-                <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-                <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-sky-300/10 blur-2xl pointer-events-none"></div>
-
-                <div class="relative z-10 max-w-2xl mx-auto text-center space-y-6">
-                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">
-                        有想法或專案想討論嗎？
-                    </h2>
-                    <p class="text-indigo-100 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-                        無論是網站開發合作、UI/UX 設計諮詢，或是單純想打聲招呼，都歡迎隨時寄信給我，我通常會在 24 小時內回覆！
-                    </p>
-
-                    <!-- 電子信箱一鍵複製卡片 -->
-                    <div class="inline-flex flex-col sm:flex-row items-center gap-3 bg-white/15 backdrop-blur-md border border-white/20 p-2 sm:pl-5 rounded-2xl max-w-full">
-                        <span id="email-text" class="font-mono text-sm sm:text-base text-white select-all px-2">
-                            hello@zixuan-design.tw
-                        </span>
-                        <button id="copy-email-btn" type="button" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white text-indigo-600 hover:bg-indigo-50 font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
-                            <i class="fa-regular fa-copy"></i>
-                            <span>複製信箱</span>
-                        </button>
-                    </div>
-
-                    <!-- 社群連結圖示列 -->
-                    <div class="pt-4 flex items-center justify-center gap-4">
-                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-all hover:-translate-y-0.5">
-                            <i class="fa-brands fa-github text-lg"></i>
-                        </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-all hover:-translate-y-0.5">
-                            <i class="fa-brands fa-linkedin-in text-lg"></i>
-                        </a>
-                        <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-all hover:-translate-y-0.5">
-                            <i class="fa-brands fa-dribbble text-lg"></i>
-                        </a>
-                        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-all hover:-translate-y-0.5">
-                            <i class="fa-brands fa-x-twitter text-lg"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
     </main>
 
-    <!-- ==================== 頁尾 (Footer) ==================== -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
-        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; 2026 林子軒 Zixuan Lin. 版權所有。</p>
-            <a href="#hero" class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                <span>回到頂部</span>
-                <i class="fa-solid fa-arrow-up text-xs"></i>
-            </a>
-        </div>
+    <footer>
+        &copy; 2026 王小明 Alex Wang. All rights reserved.
     </footer>
 
-    <!-- ==================== 自訂作品細節彈出視窗 (Modal) ==================== -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-4 transform transition-all">
-            <div class="flex items-start justify-between gap-4">
-                <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white">專案標題</h3>
-                <button type="button" onclick="closeProjectModal()" aria-label="關閉視窗" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <p id="modal-desc" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-                專案詳細說明內容。
-            </p>
-            <div class="pt-4 flex justify-end">
-                <button type="button" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
-                    關閉預覽
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== 浮動訊息提示框 (Toast Notification) ==================== -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl text-sm font-medium translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
-        <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-base"></i>
-        <span id="toast-message">已成功複製電子信箱！</span>
-    </div>
-
-    <!-- ==================== 互動邏輯腳本 ==================== -->
-    <script>
-        // 1. 深淺色模式切換與系統偏好偵測
-        const htmlElement = document.documentElement;
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
-
-        // 初始化主題：優先讀取 localStorage，其次偵測系統深色模式
-        function initTheme() {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                htmlElement.classList.add('dark');
-                themeIcon.classList.replace('fa-moon', 'fa-sun');
-            } else {
-                htmlElement.classList.remove('dark');
-                themeIcon.classList.replace('fa-sun', 'fa-moon');
-            }
-        }
-
-        // 點擊切換按鈕
-        themeToggleBtn.addEventListener('click', () => {
-            const isDark = htmlElement.classList.toggle('dark');
-            if (isDark) {
-                localStorage.setItem('theme', 'dark');
-                themeIcon.classList.replace('fa-moon', 'fa-sun');
-                showToast('已切換至深色模式');
-            } else {
-                localStorage.setItem('theme', 'light');
-                themeIcon.classList.replace('fa-sun', 'fa-moon');
-                showToast('已切換至淺色模式');
-            }
-        });
-
-        initTheme();
-
-        // 2. 手機版漢堡選單開關邏輯
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.toggle('hidden');
-            if (isHidden) {
-                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
-            } else {
-                mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
-            }
-        });
-
-        // 點擊手機版導覽連結後自動收合選單
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
-            });
-        });
-
-        // 3. 一鍵複製電子信箱 (相容 iframe 與各種瀏覽器環境)
-        const copyEmailBtn = document.getElementById('copy-email-btn');
-        const emailText = document.getElementById('email-text').innerText.trim();
-
-        copyEmailBtn.addEventListener('click', () => {
-            try {
-                // 建立隱藏的 textarea 執行複製指令，確保在沙盒環境也能正常運作
-                const tempInput = document.createElement('textarea');
-                tempInput.value = emailText;
-                tempInput.style.position = 'fixed';
-                tempInput.style.opacity = '0';
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-
-                showToast('已複製信箱：' + emailText);
-            } catch (err) {
-                showToast('複製失敗，請手動選取信箱複製');
-            }
-        });
-
-        // 4. 自訂提示訊息框 (Toast) 控制函數
-        let toastTimeout;
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toast-message');
-            
-            toastMessage.textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2800);
-        }
-
-        // 5. 作品集詳細資訊彈出視窗控制
-        const projectModal = document.getElementById('project-modal');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDesc = document.getElementById('modal-desc');
-
-        function openProjectModal(title, description) {
-            modalTitle.textContent = title;
-            modalDesc.textContent = description;
-            projectModal.classList.remove('hidden');
-            projectModal.classList.add('flex');
-        }
-
-        function closeProjectModal() {
-            projectModal.classList.add('hidden');
-            projectModal.classList.remove('flex');
-        }
-
-        // 點擊視窗背景遮罩關閉 Modal
-        projectModal.addEventListener('click', (e) => {
-            if (e.target === projectModal) {
-                closeProjectModal();
-            }
-        });
-    </script>
 </body>
 </html>
